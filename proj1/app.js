@@ -22,6 +22,11 @@ const exportButton = document.getElementById('export-json');
 const refreshButton = document.getElementById('refresh-analysis');
 const searchInput = document.getElementById('product-search');
 const productSelect = document.getElementById('product-select');
+const metricEntries = document.getElementById('metric-entries');
+const metricProducts = document.getElementById('metric-products');
+const metricStores = document.getElementById('metric-stores');
+const detailTitle = document.getElementById('detail-title');
+const detailDescription = document.getElementById('detail-description');
 
 const invalidStatuses = ['Out of stock', 'Call failed', 'Missing data'];
 let selectedProduct = '';
@@ -129,9 +134,23 @@ function renderZones(zones) {
 function renderSummary(validItems, structured, zones) {
   const productCount = structured.length;
   const rowCount = validItems.length;
+  const storeCount = new Set(validItems.map((item) => item.store)).size;
   const cheapest = zones.green[0]?.store || 'N/A';
   const expensive = zones.red[0]?.store || 'N/A';
   const filterLabel = selectedProduct ? `for “${selectedProduct}”` : searchQuery ? `matching “${searchQuery}”` : 'for all products';
+  const selectedDetail = selectedProduct ? structured.find((item) => item.product === selectedProduct) : null;
+
+  metricEntries.textContent = rowCount;
+  metricProducts.textContent = productCount;
+  metricStores.textContent = storeCount;
+
+  if (selectedDetail) {
+    detailTitle.textContent = `${selectedDetail.product} market snapshot`;
+    detailDescription.textContent = `Lowest price at ${selectedDetail.lowest_price.store} (${selectedDetail.lowest_price.price.toFixed(2)} GEL). Highest price at ${selectedDetail.highest_price.store} (${selectedDetail.highest_price.price.toFixed(2)} GEL). Price gap is ${selectedDetail.price_gap_percentage}.`;
+  } else {
+    detailTitle.textContent = 'Market snapshot';
+    detailDescription.textContent = `Showing ${rowCount} active price entries across ${productCount} products. Cheapest average store is ${cheapest}, while highest premiums are found at ${expensive}. Search or choose a product to focus the view.`;
+  }
 
   summaryText.textContent = `Analyzed ${rowCount} valid price entries ${filterLabel}. ${productCount} product groups are visible. Most transparent store: ${cheapest}. Most premium outlier: ${expensive}.`;
 }
