@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Transparency Index</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Market Transparency Index</p>
+        <h1>Retail Price Transparency — Tbilisi</h1>
+        <p class="subtitle">A standalone market dashboard for Georgian retail pricing data with live summary, product gaps, and leader zones.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-panel">
+        <h2>Summary</h2>
+        <p id="summary-text">Preparing analysis...</p>
+      </section>
+
+      <section class="table-panel">
+        <div class="panel-header panel-header--stacked">
+          <div>
+            <h2>Price feed table</h2>
+            <p class="panel-subtitle">Search or choose a product to view only the relevant prices.</p>
+          </div>
+          <button id="export-json" class="button button-primary">Export JSON</button>
+        </div>
+
+        <div class="filter-row">
+          <input id="product-search" type="search" placeholder="Search product or store..." class="filter-input" />
+          <select id="product-select" class="filter-select">
+            <option value="">All products</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Product</th>
+                <th>Store</th>
+                <th>Price (GEL)</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="product-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="table-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Shame & Fame</h2>
+            <p class="panel-subtitle">Green zone = cheapest stores, red zone = most expensive.</p>
+          </div>
+          <button id="refresh-analysis" class="button button-outline">Refresh</button>
+        </div>
+
+        <div class="leader-grid">
+          <div class="leader-card leader-card--green">
+            <h3>Green Zone</h3>
+            <ul id="green-zone"></ul>
+          </div>
+          <div class="leader-card leader-card--red">
+            <h3>Red Zone</h3>
+            <ul id="red-zone"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-panel json-panel">
+        <h2>Structured JSON Output</h2>
+        <pre id="json-output" class="code-block"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
